@@ -22,10 +22,11 @@
   h1{font-size:26px;margin:18px 0 6px}
   p{margin:0 0 22px;opacity:.9}
   a.b{display:inline-block;background:#fff;color:#4f5bff;font-weight:700;font-size:18px;padding:14px 32px;border-radius:14px;text-decoration:none}
-  .g{margin-top:26px;font-size:14px;line-height:1.7;background:rgba(255,255,255,.15);border-radius:12px;padding:12px 14px;text-align:left}
+  .g{position:relative;padding-right:48px!important;margin-top:26px;font-size:14px;line-height:1.7;background:rgba(255,255,255,.15);border-radius:12px;padding:12px 14px;text-align:left}
   html.go .b,html.go .g{display:none}
   html.go .w{animation:in .5s ease-out}
   @keyframes in{from{opacity:0;transform:scale(.94)}to{opacity:1;transform:none}}
+  .gx{position:absolute;top:8px;right:8px;width:32px;height:32px;border-radius:50%;border:none;background:#e5484d;color:#fff;font-size:16px;font-weight:700;line-height:32px;padding:0;cursor:pointer;box-shadow:0 2px 6px rgba(0,0,0,.25)}
 </style>
 </head>
 <body>
@@ -34,8 +35,11 @@
   <h1>똑똑 생활비서</h1>
   <p>말하고 찍으면 알아서 챙겨 드려요</p>
   <a class="b" href="https://claude.ai/artifact/7vJHX1hUicxpnPjVGYMBz2">시작하기</a>
-  <div class="g">📱 바탕화면에 깔기<br>크롬 오른쪽 위 <b>⋮</b> → <b>홈 화면에 추가</b>(또는 <b>앱 설치</b>) → <b>설치/추가</b></div>
+  <div class="g" id="guide"><button class="gx" id="gx" aria-label="안내 닫기">✕</button>📱 바탕화면에 깔기<br>크롬 오른쪽 위 <b>⋮</b> → <b>홈 화면에 추가</b>(또는 <b>앱 설치</b>) → <b>설치/추가</b></div>
 </div>
-<script>if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');</script>
+<script>
+try{if(localStorage.getItem('ddGuideHidden')==='1')document.getElementById('guide').style.display='none'}catch(e){}
+document.getElementById('gx').onclick=function(){document.getElementById('guide').style.display='none';try{localStorage.setItem('ddGuideHidden','1')}catch(e){}};
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');</script>
 </body>
 </html>
