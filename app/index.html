@@ -13,7 +13,7 @@
 <script>
   var APP='https://claude.ai/artifact/7vJHX1hUicxpnPjVGYMBz2';
   var launched=/[?&]home=1/.test(location.search)||matchMedia('(display-mode: standalone)').matches||navigator.standalone;
-  if(launched) location.replace(APP);
+  if(launched){document.documentElement.className='go';setTimeout(function(){location.replace(APP)},900);}
 </script>
 <style>
   body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;font-family:system-ui,-apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;background:linear-gradient(135deg,#5b82ff,#8a66ff);color:#fff;text-align:center}
@@ -23,6 +23,9 @@
   p{margin:0 0 22px;opacity:.9}
   a.b{display:inline-block;background:#fff;color:#4f5bff;font-weight:700;font-size:18px;padding:14px 32px;border-radius:14px;text-decoration:none}
   .g{margin-top:26px;font-size:14px;line-height:1.7;background:rgba(255,255,255,.15);border-radius:12px;padding:12px 14px;text-align:left}
+  html.go .b,html.go .g{display:none}
+  html.go .w{animation:in .5s ease-out}
+  @keyframes in{from{opacity:0;transform:scale(.94)}to{opacity:1;transform:none}}
 </style>
 </head>
 <body>
